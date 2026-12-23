@@ -6,7 +6,7 @@ FROM alpine:${ALPINE_VERSION} AS builder
 RUN apk add --no-cache curl tar
 
 ARG ARCH=amd64
-ARG GIT_LFS_VERSION
+ARG GIT_LFS_VERSION=v3.7.1
 
 RUN echo "Building for architecture: ${ARCH}" && \
     echo "GIT_LFS_VERSION: ${GIT_LFS_VERSION}" && \
