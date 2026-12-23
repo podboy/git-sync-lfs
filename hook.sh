@@ -56,6 +56,10 @@ if [ -n "$GITSYNC_EXECHOOK_LOGFILE" ]; then
         log "❌ git lfs pull failed"
         exit 1
     }
+    git lfs prune 2>&1 | tee -a "$GITSYNC_EXECHOOK_LOGFILE" || {
+        log "❌ git lfs prune failed"
+        exit 1
+    }
 else
     git lfs install || {
         log "❌ git lfs install failed"
@@ -63,6 +67,10 @@ else
     }
     git lfs pull || {
         log "❌ git lfs pull failed"
+        exit 1
+    }
+    git lfs prune || {
+        log "❌ git lfs prune failed"
         exit 1
     }
 fi
